@@ -1,0 +1,11 @@
+.worktrees/
+worktrees/
+
+# Workflow artifacts: design docs, plans, release drafts. Generated locally by
+# /brainstorm, /write-plan, /generate-release-artifacts. Intentionally excluded
+# from version control — each contributor generates their own. See docs/WORKFLOW.md.
+docs/release-drafts/*
+!docs/release-drafts/README.md
+
+# Optional: Playwright MCP screenshots at repo root (uncomment if you do not commit binaries)
+# /output/

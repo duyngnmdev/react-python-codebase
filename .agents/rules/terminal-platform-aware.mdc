@@ -1,0 +1,56 @@
+---
+description: Use platform-appropriate terminal syntax based on OS and Shell
+alwaysApply: true
+---
+
+# Terminal Commands — Platform-Aware
+
+**Scope:** Applies to **ALL** terminal commands in **ALL** skills. No exceptions.
+
+**Detection:** Check `user_info` (or system context) for `OS Version` and `Shell`:
+- `win32` + `powershell` → PowerShell syntax
+- `win32` + `cmd` → cmd syntax
+- `darwin` or `linux` + `bash` or `zsh` → bash syntax
+- Unknown → default to bash (most common in docs)
+
+## Rules
+
+1. **Before suggesting or running any terminal command**, determine the user's platform from context.
+2. Use the mapping table for that platform.
+3. When a skill shows examples for one platform, convert to the user's platform before executing.
+
+## Mappings by Platform
+
+### Windows + PowerShell
+
+| Pattern | PowerShell |
+|---------|------------|
+| Chaining | `;` (not `&&`) |
+| Or | `; if (-not $?) { ... }` (PowerShell 5.1 has no `||`) |
+| Suppress stderr | `2>$null` (not `2>nul`) |
+| Env var | `$env:VAR = "value"` |
+| List dir | `Get-ChildItem` or `dir` |
+| Remove dir | `Remove-Item -Recurse -Force dir` |
+
+### Windows + cmd
+
+| Pattern | cmd |
+|---------|-----|
+| Chaining | `&` |
+| Or | `||` |
+| Env var | `set VAR=value` |
+
+### macOS / Linux + bash/zsh
+
+| Pattern | bash/zsh |
+|---------|----------|
+| Chaining | `&&` |
+| Or | `||` |
+| Suppress stderr | `2>/dev/null` |
+| Env var | `export VAR=value` |
+
+## Quality Gates (project-specific)
+
+Use syntax for the user's OS. Replace with your project's commands:
+- **PowerShell:** `cmd1; cmd2; cmd3`
+- **bash/zsh:** `cmd1 && cmd2 && cmd3`
